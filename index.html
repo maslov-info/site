@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Учитель математики и информатики — Маслов В. В.</title>
+    <meta name="description" content="Портфолио учителя математики и информатики Маслова Владимира Владимировича: образование, курсы повышения квалификации, грамоты и достижения, цифровые образовательные ресурсы, учебные и методические материалы, полезные ссылки, контакты.">
+
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192x192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+    <link rel="shortcut icon" href="img/favicon.ico">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            color: #2c3e50;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 20px 15px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 12px 20px;
+            background-color: rgba(245, 247, 250, 0.97);
+            backdrop-filter: blur(6px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .nav a {
+            display: inline-block;
+            padding: 10px 24px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #1e3c72;
+            text-decoration: none;
+            background-color: #ffffff;
+            border: 2px solid #2a5298;
+            border-radius: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .nav a:hover {
+            transform: translateY(-3px);
+            background-color: #2a5298;
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .nav a.active {
+            background-color: #2a5298;
+            color: #ffffff;
+        }
+
+        main {
+            flex: 1 0 auto;
+        }
+
+        .section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px 50px;
+        }
+
+        .section h2 {
+            font-size: 1.6rem;
+            color: #1e3c72;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .about {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: 40px;
+        }
+
+        .photo {
+            flex: 0 0 auto;
+        }
+
+        .photo img {
+            width: 300px;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            display: block;
+        }
+
+        .text {
+            flex: 1 1 400px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .text p {
+            margin-bottom: 15px;
+        }
+
+        .text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .text .lead {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e3c72;
+            margin-bottom: 18px;
+        }
+
+        .text .subhead {
+            margin-bottom: 6px;
+        }
+
+        .text .courses-list {
+            margin: 0 0 22px 20px;
+            padding-left: 18px;
+        }
+
+        .text .courses-list li {
+            margin-bottom: 4px;
+            line-height: 1.6;
+        }
+
+        .text .closing-note {
+            margin-top: 22px;
+            padding: 14px 18px;
+            background-color: #eef3fb;
+            border-left: 4px solid #2a5298;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: normal;
+            color: #2c3e50;
+        }
+
+        .contacts {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e6ef;
+        }
+
+        .contacts h2 {
+            font-size: 1.2rem;
+            color: #1e3c72;
+            margin-bottom: 12px;
+            text-align: left;
+        }
+
+        .contacts p {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .contacts a {
+            color: #2a5298;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contacts a:hover {
+            text-decoration: underline;
+        }
+
+        .contacts svg {
+            flex-shrink: 0;
+            width: 1.25em;
+            height: 1.25em;
+        }
+
+        .feedback {
+            margin-top: 20px;
+            padding: 14px 18px;
+            background-color: #eef3fb;
+            border-left: 4px solid #2a5298;
+            border-radius: 8px;
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #2c3e50;
+        }
+
+        .feedback p {
+            margin: 0;
+        }
+
+        .feedback a {
+            color: #2a5298;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .feedback a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== ГРАМОТЫ И ДОСТИЖЕНИЯ ===== */
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .award {
+            margin: 0;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .award:hover {
+            transform: translateY(-4px);
+        }
+
+        .award-placeholder {
+            aspect-ratio: 3 / 4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #e8edf5;
+            border: 2px dashed #b8c4d8;
+            border-radius: 10px;
+            color: #7a8aa3;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .award-plus {
+            width: 84px;
+            height: 84px;
+            border: 5px solid #7a8aa3;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-bottom: 4px;
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1;
+            text-align: center;
+            transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        }
+
+        .award:hover .award-placeholder {
+            background-color: #dde5f2;
+            border-color: #2a5298;
+        }
+
+        .award:hover .award-plus {
+            border-color: #2a5298;
+            color: #2a5298;
+            transform: scale(1.08);
+        }
+
+        /* Реальная картинка внутри карточки грамоты */
+        .award img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+            display: block;
+            transition: box-shadow 0.2s ease;
+        }
+
+        .award:hover img {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .award figcaption {
+            margin-top: 8px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            color: #4a5a6e;
+            text-align: center;
+        }
+
+        /* ===== ЛАЙТБОКС ===== */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(15, 25, 45, 0.85);
+            padding: 20px;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox-img {
+            max-width: 90vw;
+            max-height: 85vh;
+            border-radius: 10px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+            background-color: #e8edf5;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            width: 44px;
+            height: 44px;
+            border: none;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            font-size: 1.6rem;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s ease;
+        }
+
+        .lightbox-close:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .lightbox-caption {
+            position: absolute;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 90vw;
+            color: #dfe7f3;
+            font-size: 1rem;
+            text-align: center;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+        }
+
+        .card {
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            color: #2a5298;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #4a5a6e;
+        }
+
+        .card p + p {
+            margin-top: 8px;
+        }
+
+        /* Ссылки внутри карточек — светлее заголовков, подчёркивание только при наведении */
+        .card a {
+            color: #5b8ad6;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .card a:hover {
+            color: #1e3c72;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        /* ===== ОБЩИЙ СТИЛЬ ССЫЛОК ===== */
+        a {
+            color: #5b8ad6;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        a:hover {
+            color: #1e3c72;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        /* ================= ПОДВАЛ ================= */
+        footer {
+            flex-shrink: 0;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #dfe7f3;
+            padding: 28px 20px 16px;
+            margin-top: 30px;
+        }
+
+        .footer-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .footer-col {
+            flex: 1 1 260px;
+            max-width: 420px;
+            min-width: 220px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.05rem;
+            color: #ffffff;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .footer-col p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 6px;
+            color: #dfe7f3;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .footer-col a {
+            color: #ffffff;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.2s ease, text-decoration-color 0.2s ease;
+        }
+
+        .footer-col a:hover {
+            color: #ffd54f;
+            text-decoration: none;
+        }
+
+        .footer-col svg {
+            flex-shrink: 0;
+            width: 1.15em;
+            height: 1.15em;
+        }
+
+        .footer-bottom {
+            max-width: 1000px;
+            margin: 18px auto 0;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            text-align: center;
+            font-size: 0.85rem;
+            line-height: 1.55;
+            color: #b9c8de;
+        }
+
+        .footer-bottom p {
+            margin-bottom: 5px;
+        }
+
+        .footer-bottom p:last-child {
+            margin-bottom: 0;
+        }
+
+        .footer-bottom a {
+            color: #ffffff;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .footer-bottom a:hover {
+            color: #ffd54f;
+            text-decoration: none;
+        }
+
+        @media (max-width: 700px) {
+            header h1 {
+                font-size: 1.3rem;
+            }
+
+            .nav {
+                gap: 8px;
+                padding: 10px 12px;
+            }
+
+            .nav a {
+                padding: 8px 14px;
+                font-size: 0.85rem;
+            }
+
+            .section {
+                padding: 0 16px 40px;
+            }
+
+            .about {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .photo img {
+                width: 100%;
+                max-width: 350px;
+            }
+
+            .text {
+                flex: 1 1 auto;
+                width: 100%;
+            }
+
+            .awards-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            footer {
+                padding: 24px 16px 14px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 18px;
+                text-align: center;
+            }
+
+            .footer-col p {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Учитель математики и информатики<br>Маслов Владимир Владимирович</h1>
+    </header>
+
+    <nav class="nav" id="nav">
+        <a href="#home" class="active">Портфолио учителя</a>
+        <a href="#cor">ЦОР</a>
+        <a href="#materials">Учебные материалы</a>
+        <a href="#methodical">Методические материалы</a>
+        <a href="#links">Полезные ссылки</a>
+    </nav>
+
+    <main>
+        <section class="section" id="home">
+            <div class="about">
+                <div class="photo">
+                    <img src="img/IMG_9461.PNG" alt="Маслов Владимир Владимирович">
+                </div>
+                <div class="text">
+                    <p class="lead">Здравствуйте! Меня зовут Маслов Владимир Владимирович.</p>
+                    <p>Я учитель математики и информатики. Здесь — немного о себе, своём опыте и подходе к преподаванию.</p>
+                    <p>Математика — это не просто набор формул, а язык, на котором описывается окружающий мир. Информатика же учит думать алгоритмически и находить решения там, где кажется, что их нет.</p>
+                    <p>Уверен, что каждый ученик способен понять и полюбить эти предметы, если объяснять их понятно и с интересом.</p>
+
+                    <p class="subhead"><strong>Профессиональная деятельность:</strong></p>
+                    <p>В настоящее время работаю в ГКОУ школа-интернат г. Краснодара (<a href="https://schoolinternat.gosuslugi.ru" target="_blank" rel="noopener noreferrer">сайт школы</a>).</p>
+                    <p>Преподаваемые предметы: математика, информатика.</p>
+                    <p>Тема самообразования: «Разработка наглядных методических пособий и электронных образовательных ресурсов для изучения математики и информатики»</p>
+
+                    <p class="subhead"><strong>Образование: высшее</strong></p>
+                    <p>Кубанский государственный университет (КубГУ).</p>
+                    <p>Факультет математики и компьютерных наук.</p>
+                    <p>Квалификация по диплому: учитель информатики и математики по специальности «Информатика с дополнительной специальностью математика».</p>
+                    <p>Год выпуска: 2013.</p>
+
+                    <p class="subhead"><strong>Курсы повышения квалификации:</strong></p>
+                    <ul class="courses-list">
+                        <li>2026 — «Организация работы с обучающимися с ограниченными возможностями здоровья (ОВЗ) в соответствии с ФГОС», 36 ч.</li>
+                        <li>2026 — «Теоретические и методологические основы преподавания информатики с учётом требований ФГОС ООО», 72 ч.</li>
+                        <li>2026 — «Преподавание математики в школе в условиях реализации ФГОС», 180 ч.</li>
+                    </ul>
+
+                    <p class="closing-note">Буду рад, если материалы на сайте окажутся вам полезны.</p>
+
+                    <div class="contacts">
+                        <h2>Контакты</h2>
+                        <p>
+                            <svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 2v.01L12 13 4 6.01V6h16zM4 18V8.24l7.4 6.35a1 1 0 0 0 1.2 0L20 8.24V18H4z"/></svg>
+                            Email: <a href="mailto:maslov.v.v@list.ru">maslov.v.v@list.ru</a>
+                        </p>
+                        <p>
+                            <svg class="vk-icon" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.576-1.496c.588-.19 1.341 1.26 2.14 1.817.605.42 1.064.328 1.064.328l2.137-.03s1.117-.07.587-.95c-.043-.072-.31-.66-1.596-1.868-1.346-1.262-1.166-1.058.455-3.244.987-1.326 1.382-2.135 1.258-2.481-.118-.33-.848-.243-.848-.243l-2.406.015s-.178-.025-.31.055c-.13.078-.212.26-.212.26s-.382 1.03-.892 1.907c-1.075 1.85-1.505 1.948-1.68 1.833-.408-.268-.306-1.077-.306-1.652 0-1.796.268-2.546-.523-2.74-.262-.064-.455-.107-1.126-.114-.86-.01-1.588.003-2 .208-.275.137-.486.442-.357.46.16.022.522.1.714.366.248.344.24 1.116.24 1.116s.142 2.114-.332 2.376c-.325.18-.77-.187-1.726-1.865-.49-.86-.86-1.81-.86-1.81s-.071-.177-.198-.272c-.154-.115-.37-.152-.37-.152l-2.286.015s-.343.01-.468.16c-.112.135-.009.412-.009.412s1.79 4.262 3.817 6.411c1.858 1.968 3.968 1.838 3.968 1.838h.955z"/></svg>
+                            ВКонтакте: <a href="https://vk.ru/masvv" target="_blank" rel="noopener noreferrer">vk.ru/masvv</a>
+                        </p>
+                    </div>
+
+                    <div class="feedback">
+                        <p>Если вы нашли ошибку или неточность на сайте — буду благодарен за обратную связь. Напишите мне на email или в ВКонтакте, указав название раздела и суть замечания.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="cor">
+            <h2>Цифровые образовательные ресурсы</h2>
+
+            <div class="card">
+                <p>Разрабатываю интерактивные цифровые образовательные ресурсы для обучающихся. Они работают в браузере, не требуют установки и регистрации, могут использоваться на уроке, дома и при самостоятельной подготовке.</p>
+            </div>
+
+            <div class="card">
+                <h3>Тренажёр скорости печати</h3>
+                <p><strong>Методическое описание:</strong> Интерактивный ресурс для формирования и закрепления навыка печати. Позволяет тренировать скорость и точность набора текста на русском и английском языках, развивает внимание и координацию. Может использоваться на уроках информатики, во внеурочной деятельности и для самостоятельной работы.</p>
+                <p><a href="key.html">Открыть ресурс →</a></p>
+            </div>
+
+            <div class="card">
+                <h3>Ударение в словах</h3>
+                <p><strong>Методическое описание:</strong> Интерактивный ресурс для отработки постановки ударения в словарных словах и словах с трудным ударением. Способствует запоминанию орфоэпических норм, развивает языковое чутьё и внимание к звучащей речи. Может использоваться на уроках русского языка и для самостоятельной работы.</p>
+                <p><a href="words.html">Открыть ресурс →</a></p>
+            </div>
+        </section>
+
+        <section class="section" id="awards">
+            <h2>Грамоты и достижения</h2>
+            <div class="awards-grid">
+                <figure class="award" data-caption="Грамота">
+                    <img src="gram/file-001.png" alt="Грамота">
+                    <figcaption>Грамота</figcaption>
+                </figure>
+                <figure class="award" data-caption="Добавить">
+                    <div class="award-placeholder"><span class="award-plus">+</span></div>
+                    <figcaption>Добавить</figcaption>
+                </figure>
+                <figure class="award" data-caption="Добавить">
+                    <div class="award-placeholder"><span class="award-plus">+</span></div>
+                    <figcaption>Добавить</figcaption>
+                </figure>
+                <figure class="award" data-caption="Добавить">
+                    <div class="award-placeholder"><span class="award-plus">+</span></div>
+                    <figcaption>Добавить</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="section" id="materials">
+            <h2>Учебные материалы</h2>
+            <div class="card">
+                <h3>Контрольные работы</h3>
+                <p>Здесь будут контрольные работы по математике и информатике в формате Word для скачивания.</p>
+            </div>
+            <div class="card">
+                <h3>Самостоятельные работы</h3>
+                <p>Здесь будут самостоятельные работы, карточки и тренировочные задания.</p>
+            </div>
+        </section>
+
+        <section class="section" id="methodical">
+            <h2>Методические материалы</h2>
+            <div class="card">
+                <h3>Документы учителя</h3>
+                <p><a href="metod/Циклограмма деятельности учителя на неделю.docx" download>Циклограмма деятельности учителя на неделю</a></p>
+                <p><a href="metod/Циклограмма деятельности учителя на год.docx" download>Циклограмма деятельности учителя на год</a></p>
+            </div>
+            <div class="card">
+                <h3>Рабочие программы</h3>
+                <p>Рабочие программы по математике и информатике.</p>
+            </div>
+            <div class="card">
+                <h3>Календарно-тематическое планирование (КТП)</h3>
+                <p>КТП и поурочное планирование по предметам.</p>
+            </div>
+        </section>
+
+        <section class="section" id="links">
+            <h2>Полезные ссылки</h2>
+
+            <div class="card">
+                <h3>Моя школа</h3>
+                <p>Федеральная государственная информационная система: электронный дневник, журнал, библиотека проверенного образовательного контента.</p>
+                <p><a href="https://www.edu.gosuslugi.ru/" target="_blank" rel="noopener noreferrer">www.edu.gosuslugi.ru</a></p>
+            </div>
+
+            <div class="card">
+                <h3>Институт развития образования Краснодарского края</h3>
+                <p>Повышение квалификации, методическая поддержка педагогов, профессиональное развитие работников образования.</p>
+                <p><a href="https://iro23.ru/" target="_blank" rel="noopener noreferrer">iro23.ru</a></p>
+            </div>
+
+            <div class="card">
+                <h3>ФИПИ</h3>
+                <p>Федеральный институт педагогических измерений: демоверсии, кодификаторы, открытый банк заданий ОГЭ и ЕГЭ.</p>
+                <p><a href="https://fipi.ru/" target="_blank" rel="noopener noreferrer">fipi.ru</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>Маслов Владимир Владимирович</h3>
+                <p>Учитель математики и информатики</p>
+                <p>Портфолио педагога: материалы и программы.</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Контакты</h3>
+                <p>
+                    <svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 2v.01L12 13 4 6.01V6h16zM4 18V8.24l7.4 6.35a1 1 0 0 0 1.2 0L20 8.24V18H4z"/></svg>
+                    Email: <a href="mailto:maslov.v.v@list.ru">maslov.v.v@list.ru</a>
+                </p>
+                <p>
+                    <svg class="vk-icon" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.576-1.496c.588-.19 1.341 1.26 2.14 1.817.605.42 1.064.328 1.064.328l2.137-.03s1.117-.07.587-.95c-.043-.072-.31-.66-1.596-1.868-1.346-1.262-1.166-1.058.455-3.244.987-1.326 1.382-2.135 1.258-2.481-.118-.33-.848-.243-.848-.243l-2.406.015s-.178-.025-.31.055c-.13.078-.212.26-.212.26s-.382 1.03-.892 1.907c-1.075 1.85-1.505 1.948-1.68 1.833-.408-.268-.306-1.077-.306-1.652 0-1.796.268-2.546-.523-2.74-.262-.064-.455-.107-1.126-.114-.86-.01-1.588.003-2 .208-.275.137-.486.442-.357.46.16.022.522.1.714.366.248.344.24 1.116.24 1.116s.142 2.114-.332 2.376c-.325.18-.77-.187-1.726-1.865-.49-.86-.86-1.81-.86-1.81s-.071-.177-.198-.272c-.154-.115-.37-.152-.37-.152l-2.286.015s-.343.01-.468.16c-.112.135-.009.412-.009.412s1.79 4.262 3.817 6.411c1.858 1.968 3.968 1.838 3.968 1.838h.955z"/></svg>
+                    ВКонтакте: <a href="https://vk.ru/masvv" target="_blank" rel="noopener noreferrer">vk.ru/masvv</a>
+                </p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© <span id="year"></span> Маслов Владимир Владимирович. Все права защищены.</p>
+            <p>Материалы размещены в образовательных целях. Любое копирование — только с указанием авторства и адреса электронного ресурса <a href="https://maslov-info.ru">maslov-info.ru</a>.</p>
+        </div>
+    </footer>
+
+    <!-- Лайтбокс -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">&times;</button>
+        <img class="lightbox-img" id="lightboxImg" src="" alt="">
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+
+    <script>
+        const nav = document.getElementById('nav');
+        const navLinks = nav.querySelectorAll('a');
+        const sections = document.querySelectorAll('.section');
+
+        function setActive(id) {
+            navLinks.forEach(l => l.classList.remove('active'));
+            const activeLink = nav.querySelector('a[href="#' + id + '"]');
+            if (activeLink) activeLink.classList.add('active');
+        }
+
+        function scrollToSection(id) {
+            const target = document.getElementById(id);
+            if (!target) return;
+
+            const navHeight = nav.offsetHeight;
+            const targetTop = target.getBoundingClientRect().top + window.scrollY;
+            const top = id === 'home' ? 0 : targetTop - navHeight;
+
+            window.scrollTo({ top: top, behavior: 'smooth' });
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const id = link.getAttribute('href').substring(1);
+                scrollToSection(id);
+                setActive(id);
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            const navHeight = nav.offsetHeight;
+            const scrollPos = window.scrollY + navHeight + 5;
+
+            if (window.scrollY < 10) {
+                setActive('home');
+                return;
+            }
+
+            let currentId = null;
+            sections.forEach(section => {
+                if (!section.id) return;
+                if (!nav.querySelector('a[href="#' + section.id + '"]')) return;
+                if (section.offsetTop <= scrollPos) {
+                    currentId = section.id;
+                }
+            });
+
+            if (currentId) {
+                setActive(currentId);
+            }
+        });
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // ===== Лайтбокс =====
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        const lightboxClose = document.getElementById('lightboxClose');
+
+        document.querySelectorAll('.award').forEach(item => {
+            item.addEventListener('click', () => {
+                const img = item.querySelector('img');
+                const placeholder = item.querySelector('.award-placeholder');
+                const caption = item.getAttribute('data-caption') || '';
+
+                if (img) {
+                    lightboxImg.src = img.src;
+                    lightboxImg.alt = img.alt || caption;
+                    lightboxImg.style.display = 'block';
+                    lightboxClose.style.display = 'flex';
+                } else if (placeholder) {
+                    lightboxImg.src = '';
+                    lightboxImg.alt = caption;
+                    lightboxImg.style.display = 'none';
+                    lightboxClose.style.display = 'none';
+                }
+
+                lightboxCaption.textContent = caption;
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        function closeLightbox() {
+            lightbox.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+        });
+
+        // ===== Переход по якорю при загрузке (например, index.html#cor) =====
+        window.addEventListener('load', () => {
+            if (location.hash) {
+                const id = location.hash.substring(1);
+                if (document.getElementById(id)) {
+                    setTimeout(() => {
+                        scrollToSection(id);
+                        setActive(id);
+                    }, 50);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
