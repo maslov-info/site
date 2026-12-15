@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тренажёр скорости печати — цифровой образовательный ресурс | maslov-info.ru</title>
+<meta name="description" content="Цифровой образовательный ресурс платформы maslov-info.ru: интерактивный тренажёр скорости печати. Автор — учитель математики и информатики Маслов В. В.">
+<style>
+  :root {
+    --bg: #0f1115;
+    --bg-grad-1: #141824;
+    --bg-grad-2: #0d1014;
+    --panel: rgba(30, 34, 44, 0.72);
+    --panel-solid: #1e222c;
+    --text: #e8eaf0;
+    --muted: #8b90a0;
+    --correct: #4ade80;
+    --incorrect: #f87171;
+    --accent: #60a5fa;
+    --accent-2: #818cf8;
+    --pause: #ef4444;
+    --border: rgba(255, 255, 255, 0.08);
+    --shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+    --glass-blur: blur(18px);
+  }
+  [data-theme="light"] {
+    --bg: #eef1f6;
+    --bg-grad-1: #f6f8fc;
+    --bg-grad-2: #e6ebf3;
+    --panel: rgba(255, 255, 255, 0.75);
+    --panel-solid: #ffffff;
+    --text: #161a22;
+    --muted: #5f6675;
+    --correct: #16a34a;
+    --incorrect: #dc2626;
+    --accent: #2563eb;
+    --accent-2: #6366f1;
+    --pause: #dc2626;
+    --border: rgba(0, 0, 0, 0.06);
+    --shadow: 0 8px 32px rgba(30, 40, 70, 0.12);
+    --shadow-sm: 0 2px 8px rgba(30, 40, 70, 0.08);
+    --glass-blur: blur(18px);
+  }
+  *, *::before, *::after {
+    transition: background-color .35s ease, color .35s ease,
+      border-color .35s ease, box-shadow .35s ease;
+  }
+  .hidden-input, .line, .progress-bar { transition: none; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    overflow-x: hidden;
+    background:
+      radial-gradient(1200px 600px at 15% -10%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%),
+      radial-gradient(1000px 500px at 110% 10%, color-mix(in srgb, var(--accent-2) 10%, transparent), transparent 60%),
+      linear-gradient(160deg, var(--bg-grad-1), var(--bg-grad-2));
+    background-attachment: fixed;
+  }
+
+  .app { flex: 1 0 auto; width: 100%; display: flex; justify-content: center; padding: 28px 16px 0; }
+  .app-inner { width: 100%; max-width: 920px; }
+
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 16px; margin-bottom: 20px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-icon {
+    width: 44px; height: 44px; flex: 0 0 44px;
+    border-radius: 13px;
+    display: grid; place-items: center;
+    font-size: 22px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    box-shadow: var(--shadow-sm);
+  }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+  .brand-title { font-size: 19px; font-weight: 700; letter-spacing: -.2px; }
+  .brand-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+  .controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+  .home-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 16px; border-radius: 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 13px; font-weight: 600;
+    text-decoration: none;
+    box-shadow: var(--shadow-sm);
+    transition: transform .15s, background .2s, color .2s, border-color .2s;
+  }
+  .home-link:hover {
+    transform: translateY(-1px);
+    color: var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+
+  .seg {
+    display: inline-flex; padding: 4px;
+    background: var(--panel);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+  .seg button {
+    background: transparent; border: none; color: var(--muted);
+    padding: 7px 14px; font-size: 13px; font-weight: 600;
+    border-radius: 8px; cursor: pointer;
+    transition: background .2s, color .2s;
+  }
+  .seg button.active {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    box-shadow: 0 2px 10px color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+  .seg button:not(.active):hover { color: var(--text); }
+  .seg button:disabled { opacity: .4; cursor: not-allowed; }
+
+  .timerbar {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 14px; margin-bottom: 18px; flex-wrap: wrap;
+    background: var(--panel);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .time-select { display: flex; gap: 6px; flex-wrap: wrap; }
+  .time-select button {
+    background: transparent; border: 1px solid transparent;
+    color: var(--muted); padding: 9px 16px; border-radius: 10px;
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    transition: background .2s, color .2s, border-color .2s;
+  }
+  .time-select button:hover { color: var(--text); background: color-mix(in srgb, var(--text) 5%, transparent); }
+  .time-select button.active {
+    color: var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+  }
+  .time-select button:disabled { opacity: .4; cursor: not-allowed; }
+  .clock {
+    font-variant-numeric: tabular-nums;
+    font-size: 26px; font-weight: 700; letter-spacing: .5px;
+    min-width: 96px; text-align: right;
+    color: var(--text);
+  }
+  .action-btns { display: flex; gap: 8px; }
+  .btn {
+    border: none; padding: 11px 24px; border-radius: 11px;
+    font-size: 15px; font-weight: 700; cursor: pointer;
+    transition: transform .15s, opacity .15s, box-shadow .2s, background .2s;
+    letter-spacing: .2px;
+  }
+  .btn:hover { opacity: .92; transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+  .btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+  .btn-start {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+  .btn-pause {
+    background: linear-gradient(135deg, var(--pause), #f97316);
+    color: #fff;
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--pause) 35%, transparent);
+  }
+  .btn-finish {
+    background: var(--panel-solid);
+    color: var(--text);
+    border: 1px solid var(--border) !important;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .typing-area {
+    --line-height: 38px;
+    --visible-lines: 4;
+    background: var(--panel);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px 26px;
+    font-size: 22px; letter-spacing: .3px;
+    line-height: var(--line-height);
+    height: calc(var(--line-height) * var(--visible-lines) + 36px);
+    position: relative; user-select: none;
+    overflow: hidden;
+    box-shadow: var(--shadow), inset 0 1px 0 color-mix(in srgb, #fff 6%, transparent);
+  }
+  .text-viewport {
+    position: relative;
+    height: calc(var(--line-height) * var(--visible-lines));
+    overflow: hidden;
+  }
+  .text-viewport.hidden { visibility: hidden; }
+  .text-display {
+    will-change: transform;
+    transform: translateY(0);
+    transition: transform .22s cubic-bezier(.4,0,.2,1);
+  }
+  .line {
+    white-space: pre;
+    height: var(--line-height);
+    overflow: hidden;
+  }
+  .line .correct { color: var(--correct); }
+  .line .incorrect { color: var(--incorrect); }
+  .line .current {
+    color: var(--accent);
+    border-bottom: 2px solid var(--accent);
+  }
+  .line .untyped { color: var(--muted); }
+  .hidden-input {
+    position: absolute; opacity: 0; pointer-events: none;
+    left: 0; top: 0; width: 1px; height: 1px;
+  }
+
+  .idle-message {
+    position: absolute;
+    inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 0 24px;
+    gap: 14px;
+    z-index: 4;
+    background: var(--panel-solid);
+    border-radius: 18px;
+  }
+  .idle-message.hidden { display: none; }
+  .idle-title {
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 800;
+    letter-spacing: -.5px;
+    line-height: 1.15;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .idle-desc {
+    font-size: clamp(13px, 1.6vw, 16px);
+    color: var(--muted);
+    font-weight: 600;
+    max-width: 560px;
+    line-height: 1.5;
+  }
+  .idle-desc .line-desc { display: block; }
+
+  .pause-overlay {
+    position: absolute; inset: 0;
+    background: color-mix(in srgb, var(--bg) 60%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center;
+    flex-direction: column; gap: 8px; z-index: 5;
+    border-radius: 18px;
+  }
+  .pause-overlay.show { display: flex; }
+  .pause-overlay .big { font-size: 32px; font-weight: 800; letter-spacing: -.5px; }
+  .pause-overlay .small { font-size: 14px; color: var(--muted); }
+
+  .progress-wrap {
+    margin-top: 16px; height: 10px;
+    background: color-mix(in srgb, var(--text) 8%, transparent);
+    border-radius: 8px; overflow: hidden;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,.15);
+  }
+  .progress-bar {
+    height: 100%; width: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    border-radius: 8px;
+    box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 50%, transparent);
+  }
+  .hint {
+    margin-top: 14px; font-size: 13px; color: var(--muted);
+    text-align: center; min-height: 18px;
+  }
+
+  .overlay {
+    position: fixed; inset: 0;
+    background: rgba(8, 10, 16, 0.55);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center;
+    padding: 16px; z-index: 10;
+  }
+  .overlay.show { display: flex; animation: fadeIn .2s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .modal {
+    background: var(--panel);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 30px 32px;
+    width: 100%; max-width: 500px; text-align: center;
+    box-shadow: var(--shadow);
+    animation: popIn .25s cubic-bezier(.2,.9,.3,1.2);
+  }
+  @keyframes popIn { from { transform: scale(.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .modal h2 { font-size: 21px; margin-bottom: 6px; letter-spacing: -.3px; }
+  .modal .mode-line {
+    font-size: 13px; color: var(--muted); font-weight: 600;
+    margin-bottom: 6px;
+    line-height: 1.5;
+  }
+  .modal .mode-line .line-desc { display: block; }
+  .modal .early { font-size: 12px; color: var(--muted); margin-bottom: 18px; min-height: 14px; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px; }
+  .stat {
+    background: color-mix(in srgb, var(--text) 4%, transparent);
+    border: 1px solid var(--border);
+    border-radius: 14px; padding: 16px 10px;
+  }
+  .stat .value {
+    font-size: 26px; font-weight: 800; letter-spacing: -.5px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .stat .value.na {
+    -webkit-text-fill-color: var(--muted);
+    background: none; color: var(--muted);
+  }
+  .stat .label {
+    font-size: 11.5px; color: var(--muted); margin-top: 6px;
+    text-transform: uppercase; letter-spacing: .6px; font-weight: 600;
+    line-height: 1.35;
+  }
+  .stat.primary { grid-column: span 2; padding: 22px 10px; }
+  .stat.primary .value { font-size: 52px; line-height: 1.05; }
+  .stat.primary .label { font-size: 13px; text-transform: none; letter-spacing: 0; }
+  .modal-actions { display: flex; gap: 10px; }
+  .modal-actions .btn { flex: 1; }
+
+  footer {
+    flex-shrink: 0;
+    width: 100%;
+    display: flex; justify-content: center;
+    padding: 20px 16px 28px;
+    margin-top: 0;
+  }
+  .footer-inner {
+    width: 100%;
+    max-width: 920px;
+    background: var(--panel);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    padding: 16px 20px;
+  }
+  .footer-bottom {
+    text-align: center;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .footer-bottom p { margin-bottom: 5px; }
+  .footer-bottom p:last-child { margin-bottom: 0; }
+  .footer-bottom a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color .2s ease;
+  }
+  .footer-bottom a:hover {
+    color: var(--accent-2);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 720px) {
+    .timerbar { gap: 10px; }
+  }
+  @media (max-width: 640px) {
+    .clock { min-width: auto; font-size: 22px; }
+    .typing-area { font-size: 19px; --line-height: 34px; padding: 14px 18px; }
+    .idle-title { font-size: clamp(22px, 7vw, 36px); }
+    .brand-title { font-size: 17px; }
+    .btn { padding: 10px 18px; font-size: 14px; }
+    .app { padding: 20px 12px 0; }
+    footer { padding: 16px 12px 24px; }
+    .footer-inner { padding: 14px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="app-inner">
+
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-icon">⌨️</div>
+        <div class="brand-text">
+          <div class="brand-title">Тренажёр скорости печати</div>
+          <div class="brand-sub">Цифровой образовательный ресурс платформы maslov-info.ru</div>
+        </div>
+      </div>
+      <div class="controls">
+        <a class="home-link" href="index.html">← На главную</a>
+        <a class="home-link" href="index.html#cor">Другие ЦОР</a>
+        <div class="seg" id="langSeg">
+          <button data-lang="ru" class="active">RU</button>
+          <button data-lang="en">EN</button>
+        </div>
+        <div class="seg" id="themeSeg">
+          <button data-theme="dark" class="active">🌙</button>
+          <button data-theme="light">☀️</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="timerbar">
+      <div class="time-select" id="timeSelect">
+        <button data-time="60" class="active">1 мин.</button>
+        <button data-time="300">5 мин.</button>
+        <button data-time="600">10 мин.</button>
+      </div>
+      <div class="clock" id="clock">01:00</div>
+      <div class="action-btns">
+        <button class="btn btn-start" id="startBtn">Старт</button>
+        <button class="btn btn-finish" id="finishBtn" style="display:none;">Завершить</button>
+      </div>
+    </div>
+
+    <div class="typing-area" id="typingArea">
+      <div class="text-viewport hidden" id="textViewport">
+        <div class="text-display" id="textDisplay"></div>
+      </div>
+      <div class="idle-message" id="idleMessage">
+        <div class="idle-title">Проверь себя, нажми на старт!</div>
+        <div class="idle-desc" id="idleDesc"></div>
+      </div>
+      <input class="hidden-input" id="hiddenInput" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <div class="pause-overlay" id="pauseOverlay">
+        <div class="big">⏸ Пауза</div>
+        <div class="small">Нажмите «Продолжить», чтобы вернуться</div>
+      </div>
+    </div>
+
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    <p class="hint" id="hint">Выберите время и нажмите «Старт». Исправление ошибок отключено, вставка текста запрещена.</p>
+
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h2>Результат</h2>
+    <div class="mode-line" id="resMode"></div>
+    <div class="early" id="earlyNote"></div>
+    <div class="stats">
+      <div class="stat primary">
+        <div class="value" id="resCpm">0</div>
+        <div class="label" id="resCpmLabel">символов в минуту<br>(только правильно введённые)</div>
+      </div>
+      <div class="stat primary">
+        <div class="value" id="resCorrectChars">0</div>
+        <div class="label">всего напечатано символов<br>(правильных)</div>
+      </div>
+      <div class="stat"><div class="value" id="resAcc">0%</div><div class="label">точность</div></div>
+      <div class="stat"><div class="value" id="resTime">0:00</div><div class="label">время в работе</div></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-start" id="againBtn">Ещё раз</button>
+      <button class="btn btn-finish" id="closeBtn">Завершить</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> Маслов Владимир Владимирович. Все права защищены.</p>
+      <p>Материалы размещены в образовательных целях. Любое копирование — только с указанием авторства и адреса электронного ресурса <a href="https://maslov-info.ru">maslov-info.ru</a>.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const TEXTS = {
+  ru: [
+    "Солнце медленно поднималось над горизонтом, окрашивая небо в нежные оттенки розового и золотого. Утренний воздух был свеж и прохладен, а на траве блестела роса. В такой тихий час особенно хорошо думается о важных вещах и строятся планы на весь день вперёд.",
+    "Старый библиотекарь любил повторять, что книга — это лучший собеседник, потому что она никогда не перебивает и всегда готова подождать, пока читатель обдумает прочитанное. В его небольшой комнате пахло бумагой, типографской краской и немного пылью, оседающей на корешках.",
+    "Река неторопливо несла свои воды между пологими берегами, поросшими ивняком. Рыбаки с раннего утра сидели на мостках, изредка перебрасываясь короткими фразами. Тишину нарушал только плеск воды да редкий крик птицы, пролетающей высоко в небе.",
+    "Учёные давно заметили, что регулярные занятия спортом улучшают не только физическое состояние, но и настроение. Во время движения организм вырабатывает вещества, которые помогают справляться со стрессом и сохранять ясность мысли на протяжении всего дня.",
+    "Маленький котёнок осторожно вышел на крыльцо и с любопытством осмотрелся по сторонам. Всё вокруг было новым и удивительным: и шуршащие листья, и тёплые лучи солнца, и бабочка, порхающая над клумбой. Он сделал первый неуверенный шаг навстречу большому миру."
+  ],
+  en: [
+    "The morning sun rose slowly over the horizon, painting the sky in soft shades of pink and gold. The air was fresh and cool, and dew sparkled on the grass. In such a quiet hour it is especially pleasant to think about important things and make plans for the whole day ahead.",
+    "The old librarian liked to say that a book is the best companion, because it never interrupts and is always ready to wait until the reader has thought about what was written. In his small room there was a smell of paper, printing ink and a little dust settling on the spines.",
+    "The river carried its waters slowly between gentle banks overgrown with willow trees. The fishermen had been sitting on the wooden piers since early morning, occasionally exchanging short phrases. Only the splash of water and the rare cry of a bird broke the silence.",
+    "Scientists have long noticed that regular exercise improves not only physical condition but also mood. During movement the body produces substances that help to cope with stress and keep the mind clear throughout the entire day.",
+    "A small kitten carefully stepped onto the porch and looked around with curiosity. Everything around was new and amazing: the rustling leaves, the warm rays of the sun, and a butterfly fluttering over the flowerbed. It took its first uncertain step into the big world."
+  ]
+};
+
+let lang = 'ru';
+let duration = 60;
+let phase = 'idle';
+let text = '';
+let lines = [];
+let lineStarts = [];
+let typed = '';
+let elapsedMs = 0;
+let segmentStart = 0;
+let timerId = null;
+let earlyFinish = false;
+let lineHeight = 38;
+const VISIBLE_LINES = 4;
+
+const textDisplay = document.getElementById('textDisplay');
+const textViewport = document.getElementById('textViewport');
+const hiddenInput = document.getElementById('hiddenInput');
+const clockEl = document.getElementById('clock');
+const startBtn = document.getElementById('startBtn');
+const finishBtn = document.getElementById('finishBtn');
+const progressBar = document.getElementById('progressBar');
+const overlay = document.getElementById('overlay');
+const hint = document.getElementById('hint');
+const pauseOverlay = document.getElementById('pauseOverlay');
+const earlyNote = document.getElementById('earlyNote');
+const typingArea = document.getElementById('typingArea');
+const idleMessage = document.getElementById('idleMessage');
+const idleDesc = document.getElementById('idleDesc');
+const resMode = document.getElementById('resMode');
+const resCpmEl = document.getElementById('resCpm');
+const resCpmLabel = document.getElementById('resCpmLabel');
+
+function fmtTime(sec) {
+  sec = Math.max(0, Math.ceil(sec));
+  const m = String(Math.floor(sec / 60)).padStart(2, '0');
+  const s = String(sec % 60).padStart(2, '0');
+  return `${m}:${s}`;
+}
+
+function withDot(s) {
+  s = s.trim();
+  return /[.!?]$/.test(s) ? s : s + '.';
+}
+function langLabel() {
+  return lang === 'ru' ? 'Русский язык' : 'Английский язык';
+}
+function timeLabel() {
+  return 'Время работы ' + (duration / 60) + ' мин.';
+}
+function updateIdleDesc() {
+  idleDesc.innerHTML = '';
+  [withDot(langLabel()), timeLabel()].forEach(line => {
+    const d = document.createElement('span');
+    d.className = 'line-desc';
+    d.textContent = line;
+    idleDesc.appendChild(d);
+  });
+}
+function showIdleMessage(show) {
+  idleMessage.classList.toggle('hidden', !show);
+  textViewport.classList.toggle('hidden', show);
+}
+
+function buildRawText() {
+  const base = TEXTS[lang];
+  let full = base.join(' ');
+  while (full.length < 30000) full += ' ' + base.join(' ');
+  return full;
+}
+
+const layoutCache = new Map();
+
+function getCtx() {
+  if (!getCtx._ctx) {
+    const canvas = document.createElement('canvas');
+    getCtx._ctx = canvas.getContext('2d');
+  }
+  return getCtx._ctx;
+}
+
+function layoutLines(raw) {
+  const cs = getComputedStyle(typingArea);
+  const key = lang + '|' + typingArea.clientWidth + '|' + cs.fontSize + '|' + cs.fontFamily + '|' + cs.letterSpacing;
+
+  if (layoutCache.has(key)) {
+    const c = layoutCache.get(key);
+    lines = c.lines;
+    lineStarts = c.starts;
+    return;
+  }
+
+  const ctx = getCtx();
+  ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+  const ls = parseFloat(cs.letterSpacing) || 0;
+
+  const measure = (str) => ctx.measureText(str).width + ls * str.length;
+
+  const padLeft = parseFloat(cs.paddingLeft) || 0;
+  const padRight = parseFloat(cs.paddingRight) || 0;
+  const innerWidth = typingArea.clientWidth - padLeft - padRight;
+  const maxWidth = Math.max(50, innerWidth - 10);
+
+  const out = [];
+  const starts = [];
+  let i = 0;
+  const n = raw.length;
+
+  while (i < n) {
+    const lineStart = i;
+    let j = i;
+    let lastFit = -1;
+
+    while (j < n) {
+      let wEnd = j;
+      while (wEnd < n && !/\s/.test(raw[wEnd])) wEnd++;
+
+      if (measure(raw.slice(i, wEnd)) > maxWidth) break;
+
+      let sEnd = wEnd;
+      while (sEnd < n && /\s/.test(raw[sEnd])) sEnd++;
+      lastFit = wEnd - 1;
+      j = sEnd;
+    }
+
+    let lineEnd;
+    if (j >= n) lineEnd = n - 1;
+    else if (lastFit < i) lineEnd = i;
+    else lineEnd = lastFit;
+
+    out.push(raw.slice(i, lineEnd + 1));
+    starts.push(i);
+
+    i = lineEnd + 1;
+    if (i <= lineStart) i = lineStart + 1;
+  }
+
+  layoutCache.set(key, { lines: out, starts });
+  lines = out;
+  lineStarts = starts;
+}
+
+function currentLineIndex() {
+  const pos = typed.length;
+  let lo = 0, hi = lineStarts.length - 1, ans = 0;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (lineStarts[mid] <= pos) { ans = mid; lo = mid + 1; }
+    else hi = mid - 1;
+  }
+  return ans;
+}
+
+function renderWindow(startLine) {
+  textDisplay.innerHTML = '';
+  const cursorPos = typed.length;
+
+  for (let L = startLine; L < startLine + VISIBLE_LINES && L < lines.length; L++) {
+    const lineStr = lines[L];
+    const globalStart = lineStarts[L];
+
+    const lineEl = document.createElement('div');
+    lineEl.className = 'line';
+
+    let html = '';
+    for (let k = 0; k < lineStr.length; k++) {
+      const globalIdx = globalStart + k;
+      let cls;
+      if (globalIdx < cursorPos) {
+        cls = typed[globalIdx] === text[globalIdx] ? 'correct' : 'incorrect';
+      } else if (globalIdx === cursorPos) {
+        cls = 'current';
+      } else {
+        cls = 'untyped';
+      }
+      let ch = lineStr[k];
+      if (ch === '&') ch = '&amp;';
+      else if (ch === '<') ch = '&lt;';
+      else if (ch === '>') ch = '&gt;';
+      html += `<span class="${cls}">${ch}</span>`;
+    }
+    lineEl.innerHTML = html;
+    textDisplay.appendChild(lineEl);
+  }
+}
+
+function updateView() {
+  if (!lines.length) return;
+  lineHeight = parseFloat(getComputedStyle(textDisplay).lineHeight) || 38;
+  const curLine = currentLineIndex();
+  const startLine = Math.max(0, curLine - 1);
+  renderWindow(startLine);
+}
+
+function currentElapsedMs() {
+  if (phase === 'running') return elapsedMs + (Date.now() - segmentStart);
+  return elapsedMs;
+}
+function remainingSec() {
+  return Math.max(0, duration - currentElapsedMs() / 1000);
+}
+function updateProgress() {
+  const left = remainingSec();
+  const pct = duration > 0 ? (left / duration) * 100 : 0;
+  progressBar.style.width = pct + '%';
+}
+function updateClock() {
+  clockEl.textContent = fmtTime(remainingSec());
+  updateProgress();
+}
+
+function setPhase(p) {
+  phase = p;
+  const timeBtns = document.querySelectorAll('#timeSelect button');
+  const langBtns = document.querySelectorAll('#langSeg button');
+
+  if (p === 'idle') {
+    startBtn.textContent = 'Старт';
+    startBtn.className = 'btn btn-start';
+    startBtn.disabled = false;
+    finishBtn.style.display = 'none';
+    pauseOverlay.classList.remove('show');
+    timeBtns.forEach(b => b.disabled = false);
+    langBtns.forEach(b => b.disabled = false);
+    hint.textContent = 'Выберите время и нажмите «Старт». Исправление ошибок отключено, вставка текста запрещена.';
+    showIdleMessage(true);
+  } else if (p === 'running') {
+    startBtn.textContent = '⏸ Пауза';
+    startBtn.className = 'btn btn-pause';
+    startBtn.disabled = false;
+    finishBtn.style.display = '';
+    finishBtn.textContent = 'Завершить';
+    pauseOverlay.classList.remove('show');
+    timeBtns.forEach(b => b.disabled = true);
+    langBtns.forEach(b => b.disabled = true);
+    hint.textContent = 'Печатайте текст. Исправление ошибок отключено.';
+    showIdleMessage(false);
+  } else if (p === 'paused') {
+    startBtn.textContent = '▶ Продолжить';
+    startBtn.className = 'btn btn-start';
+    startBtn.disabled = false;
+    finishBtn.style.display = '';
+    finishBtn.textContent = 'Завершить';
+    pauseOverlay.classList.add('show');
+    hint.textContent = 'Пауза. Время не идёт в зачёт.';
+  } else if (p === 'finished') {
+    startBtn.textContent = 'Старт';
+    startBtn.className = 'btn btn-start';
+    startBtn.disabled = false;
+    finishBtn.style.display = 'none';
+    pauseOverlay.classList.remove('show');
+    timeBtns.forEach(b => b.disabled = false);
+    langBtns.forEach(b => b.disabled = false);
+    showIdleMessage(true);
+  }
+}
+
+function prepareTest() {
+  text = buildRawText();
+  typed = '';
+  elapsedMs = 0;
+  earlyFinish = false;
+  hiddenInput.value = '';
+  textDisplay.style.transform = 'translateY(0)';
+  layoutLines(text);
+  updateView();
+  updateClock();
+  updateIdleDesc();
+}
+
+function startTest() {
+  prepareTest();
+  showIdleMessage(false);
+  segmentStart = Date.now();
+  setPhase('running');
+  hiddenInput.focus();
+  clearInterval(timerId);
+  timerId = setInterval(() => {
+    updateClock();
+    if (remainingSec() <= 0) finishTest(false);
+  }, 100);
+}
+
+function pauseTest() {
+  if (phase !== 'running') return;
+  elapsedMs += Date.now() - segmentStart;
+  clearInterval(timerId);
+  timerId = null;
+  hiddenInput.blur();
+  setPhase('paused');
+  updateClock();
+}
+function resumeTest() {
+  if (phase !== 'paused') return;
+  segmentStart = Date.now();
+  setPhase('running');
+  hiddenInput.focus();
+  clearInterval(timerId);
+  timerId = setInterval(() => {
+    updateClock();
+    if (remainingSec() <= 0) finishTest(false);
+  }, 100);
+}
+
+function finishTest(isEarly) {
+  if (phase === 'finished') return;
+  if (phase === 'running') elapsedMs += Date.now() - segmentStart;
+  clearInterval(timerId);
+  timerId = null;
+  earlyFinish = isEarly;
+  setPhase('finished');
+  clockEl.textContent = '00:00';
+  progressBar.style.width = '0%';
+  hiddenInput.blur();
+  showResults();
+}
+
+hiddenInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Backspace' || e.key === 'Delete') e.preventDefault();
+});
+
+hiddenInput.addEventListener('input', () => {
+  if (phase !== 'running') { hiddenInput.value = typed; return; }
+  const val = hiddenInput.value;
+  if (val.length < typed.length) { hiddenInput.value = typed; return; }
+  typed = val.slice(0, text.length);
+  hiddenInput.value = typed;
+  updateView();
+});
+
+hiddenInput.addEventListener('paste', e => e.preventDefault());
+hiddenInput.addEventListener('drop', e => e.preventDefault());
+hiddenInput.addEventListener('contextmenu', e => e.preventDefault());
+
+typingArea.addEventListener('click', () => {
+  if (phase === 'running') hiddenInput.focus();
+});
+
+function showResults() {
+  const minutes = Math.max(elapsedMs, 1) / 60000;
+  let correctChars = 0;
+  for (let i = 0; i < typed.length; i++) if (typed[i] === text[i]) correctChars++;
+  const typedCount = typed.length;
+
+  const acc = typedCount > 0 ? Math.round(correctChars / typedCount * 100) : 0;
+  const workSec = Math.round(elapsedMs / 1000);
+
+  if (elapsedMs >= 60000) {
+    const cpm = Math.round(correctChars / minutes);
+    resCpmEl.textContent = cpm;
+    resCpmEl.classList.remove('na');
+    resCpmLabel.innerHTML = 'символов в минуту<br>(только правильно введённые)';
+  } else {
+    resCpmEl.textContent = '—';
+    resCpmEl.classList.add('na');
+    resCpmLabel.innerHTML = 'недостаточно данных<br>для определения скорости (нужна работа не менее 1 мин.)';
+  }
+
+  document.getElementById('resCorrectChars').textContent = correctChars;
+  document.getElementById('resAcc').textContent = acc + '%';
+  document.getElementById('resTime').textContent = fmtTime(workSec);
+
+  resMode.innerHTML = '';
+  [withDot(langLabel()), 'Время работы ' + (duration / 60) + ' мин.'].forEach(line => {
+    const d = document.createElement('span');
+    d.className = 'line-desc';
+    d.textContent = line;
+    resMode.appendChild(d);
+  });
+
+  earlyNote.textContent = earlyFinish ? 'Завершено досрочно — результат по фактически набранному.' : '';
+  overlay.classList.add('show');
+}
+
+startBtn.addEventListener('click', () => {
+  if (phase === 'idle' || phase === 'finished') {
+    overlay.classList.remove('show');
+    startTest();
+  } else if (phase === 'running') {
+    pauseTest();
+  } else if (phase === 'paused') {
+    resumeTest();
+  }
+});
+
+finishBtn.addEventListener('click', () => {
+  if (phase === 'running' || phase === 'paused') finishTest(true);
+});
+
+document.getElementById('timeSelect').addEventListener('click', (e) => {
+  const btn = e.target.closest('button');
+  if (!btn || phase === 'running' || phase === 'paused') return;
+  document.querySelectorAll('#timeSelect button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  duration = parseInt(btn.dataset.time, 10);
+  resetIdle();
+});
+
+document.getElementById('langSeg').addEventListener('click', (e) => {
+  const btn = e.target.closest('button');
+  if (!btn || phase === 'running' || phase === 'paused') return;
+  document.querySelectorAll('#langSeg button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  lang = btn.dataset.lang;
+  resetIdle();
+});
+
+document.getElementById('themeSeg').addEventListener('click', (e) => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  document.querySelectorAll('#themeSeg button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.documentElement.setAttribute('data-theme', btn.dataset.theme);
+});
+
+function resetIdle() {
+  clearInterval(timerId);
+  timerId = null;
+  prepareTest();
+  setPhase('idle');
+}
+
+document.getElementById('againBtn').addEventListener('click', () => {
+  overlay.classList.remove('show');
+  startTest();
+});
+document.getElementById('closeBtn').addEventListener('click', () => {
+  overlay.classList.remove('show');
+  resetIdle();
+});
+
+let resizeTimer = null;
+let lastWidth = 0;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    const w = typingArea.clientWidth;
+    if (w !== lastWidth) {
+      lastWidth = w;
+      layoutCache.clear();
+      if (phase === 'idle' || phase === 'finished') {
+        layoutLines(text || buildRawText());
+        updateView();
+      }
+    }
+  }, 250);
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+window.addEventListener('load', () => {
+  lastWidth = typingArea.clientWidth;
+  resetIdle();
+});
+if (document.readyState === 'complete') {
+  lastWidth = typingArea.clientWidth;
+  resetIdle();
+}
+</script>
+</body>
+</html>
